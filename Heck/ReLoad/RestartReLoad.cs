@@ -1,4 +1,4 @@
-﻿using Heck.Settings;
+using Heck.Settings;
 using JetBrains.Annotations;
 using SiraUtil.Affinity;
 
@@ -25,7 +25,7 @@ internal class ReLoadRestart : IAffinity
 #if LATEST
         StandardLevelScenesTransitionSetupData ____standardLevelScenesTransitionSetupData)
 #else
-        StandardLevelScenesTransitionSetupDataSO ____standardLevelScenesTransitionSetupData)
+        StandardLevelScenesTransitionSetupData ____standardLevelScenesTransitionSetupData)
 #endif
     {
         if (levelCompletionResults.levelEndAction != LevelCompletionResults.LevelEndAction.Restart)

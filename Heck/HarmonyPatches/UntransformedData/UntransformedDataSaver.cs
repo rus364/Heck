@@ -1,4 +1,4 @@
-﻿#if !PRE_V1_37_1
+#if !PRE_V1_37_1
 using System;
 using System.Collections.Generic;
 using System.Reflection;
@@ -93,7 +93,7 @@ public class HeckGameplayCoreSceneSetupData : GameplayCoreSceneSetupData
 #if LATEST
     [HarmonyPatch(typeof(ScenesTransitionSetupData), nameof(ScenesTransitionSetupData.InstallBindings))]
 #else
-    [HarmonyPatch(typeof(ScenesTransitionSetupDataSO), nameof(ScenesTransitionSetupDataSO.InstallBindings))]
+    [HarmonyPatch(typeof(ScenesTransitionSetupData), nameof(ScenesTransitionSetupData.InstallBindings))]
 #endif
     private static IEnumerable<CodeInstruction> HeckOff(IEnumerable<CodeInstruction> instructions)
     {

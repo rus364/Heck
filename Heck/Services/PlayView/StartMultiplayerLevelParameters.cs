@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using JetBrains.Annotations;
 
 namespace Heck.PlayView;
@@ -35,7 +35,7 @@ public class StartMultiplayerLevelParameters : StartStandardLevelParameters
 #if LATEST
         Action<MultiplayerLevelScenesTransitionSetupData, MultiplayerResultsData> levelFinishedCallback,
 #else
-        Action<MultiplayerLevelScenesTransitionSetupDataSO, MultiplayerResultsData> levelFinishedCallback,
+        Action<MultiplayerLevelScenesTransitionSetupData, MultiplayerResultsData> levelFinishedCallback,
 #endif
         Action<DisconnectedReason> didDisconnectCallback)
         : base(
@@ -129,7 +129,7 @@ public class StartMultiplayerLevelParameters : StartStandardLevelParameters
         get;
     }
 #else
-    public Action<MultiplayerLevelScenesTransitionSetupDataSO, MultiplayerResultsData>? MultiplayerLevelFinishedCallback
+    public Action<MultiplayerLevelScenesTransitionSetupData, MultiplayerResultsData>? MultiplayerLevelFinishedCallback
     {
         get;
     }

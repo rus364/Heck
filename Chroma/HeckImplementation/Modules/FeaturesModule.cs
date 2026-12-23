@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using Chroma.EnvironmentEnhancement.Saved;
 using Chroma.Settings;
 using Heck;
@@ -47,7 +47,7 @@ internal class FeaturesModule : IModule
         bool customEnvironment = _config.CustomEnvironmentEnabled &&
                                  (_savedEnvironmentLoader.SavedEnvironment?.Features.UseChromaEvents ?? false);
 
-        // the only alternative i see is postfixing LevelScenesTransitionSetupDataSO.BeforeScenesWillBeActivatedAsync
+        // the only alternative i see is postfixing LevelScenesTransitionSetupData.BeforeScenesWillBeActivatedAsync
         // that would push module activation further up, after the beatmapdata is created, allowing us to read its customdata and events
         // unfortunately that would be after environment info is loaded so it wouldnt be possible to override the OverrideEnvironmentSettings for the environment module
         // for now we will listen to for the legacy capability, but this will miss maps who dont set requirements unfortunately

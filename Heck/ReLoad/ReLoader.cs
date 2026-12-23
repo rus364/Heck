@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using CustomJSONData.CustomBeatmap;
 using HarmonyLib;
@@ -91,9 +91,9 @@ public class ReLoader : ITickable
 #endif
         ReLoaderLoader reLoaderLoader,
 #if LATEST
-        StandardLevelScenesTransitionSetupData standardLevelScenesTransitionSetupDataSO,
+        StandardLevelScenesTransitionSetupData standardLevelScenesTransitionSetupData,
 #else
-        StandardLevelScenesTransitionSetupDataSO standardLevelScenesTransitionSetupDataSO,
+        StandardLevelScenesTransitionSetupData standardLevelScenesTransitionSetupData,
 #endif
         GameplayCoreSceneSetupData gameplayCoreSceneSetupData,
         IReadonlyBeatmapData beatmapData,

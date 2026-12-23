@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using JetBrains.Annotations;
 #if !PRE_V1_37_1
 using Zenject;
@@ -53,21 +53,21 @@ public class StartStandardLevelParameters
 #if LATEST
         Action<StandardLevelScenesTransitionSetupData, LevelCompletionResults>? levelFinishedCallback,
 #else
-        Action<StandardLevelScenesTransitionSetupDataSO, LevelCompletionResults>? levelFinishedCallback,
+        Action<StandardLevelScenesTransitionSetupData, LevelCompletionResults>? levelFinishedCallback,
 #endif
 #if !V1_29_1
     #if LATEST
         Action<LevelScenesTransitionSetupData, LevelCompletionResults>? levelRestartedCallback,
         IBeatmapLevelData? beatmapLevelData)
     #else
-        Action<LevelScenesTransitionSetupDataSO, LevelCompletionResults>? levelRestartedCallback,
+        Action<LevelScenesTransitionSetupData, LevelCompletionResults>? levelRestartedCallback,
         #if !PRE_V1_44_1
         IBeatmapLevelData? beatmapLevelData,
         #endif
         RecordingToolManager.SetupData? recordingToolData)
     #endif
 #else
-        Action<LevelScenesTransitionSetupDataSO, LevelCompletionResults>? levelRestartedCallback)
+        Action<LevelScenesTransitionSetupData, LevelCompletionResults>? levelRestartedCallback)
 #endif
     {
         GameMode = gameMode;
@@ -214,9 +214,9 @@ public class StartStandardLevelParameters
 
     public Action<LevelScenesTransitionSetupData, LevelCompletionResults>? LevelRestartedCallback { get; }
 #else
-    public Action<StandardLevelScenesTransitionSetupDataSO, LevelCompletionResults>? LevelFinishedCallback { get; }
+    public Action<StandardLevelScenesTransitionSetupData, LevelCompletionResults>? LevelFinishedCallback { get; }
 
-    public Action<LevelScenesTransitionSetupDataSO, LevelCompletionResults>? LevelRestartedCallback { get; }
+    public Action<LevelScenesTransitionSetupData, LevelCompletionResults>? LevelRestartedCallback { get; }
 #endif
 
 #if !V1_29_1 && !LATEST

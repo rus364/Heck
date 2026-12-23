@@ -1,4 +1,4 @@
-﻿using Heck.Deserialize;
+using Heck.Deserialize;
 using JetBrains.Annotations;
 using NoodleExtensions.HarmonyPatches.SmallFixes;
 using UnityEngine;
@@ -145,7 +145,7 @@ internal class SpawnDataManager
 #if !PRE_V1_44_1
         const float layerHeight = StaticBeatmapObjectSpawnMovementData.kNoteLinesDistance;
 #else
-        float layerHeight = StaticBeatmapObjectSpawnMovementData.layerHeight;
+        float layerHeight = StaticBeatmapObjectSpawnMovementData.kNoteLinesDistance;
 #endif
         if (height.HasValue)
         {

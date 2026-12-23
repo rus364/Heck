@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -206,6 +206,12 @@ internal class EnvironmentEnhancementManager : IAffinity
                             _log.Debug($"ID [\"{id}\"] using method [{lookupMethod:G}] found:");
                             foundObjects.ForEach(n => _log.Debug(n.FullID));
                         }
+                    }
+                    else if (active == false && gameObjectData.Count == 3)
+                    {
+                        // A disable-only operation is satisfied when that object is absent.
+                        _log.Debug($"Environment object {id} already absent, no deactivation needed.");
+                        continue;
                     }
                     else
                     {

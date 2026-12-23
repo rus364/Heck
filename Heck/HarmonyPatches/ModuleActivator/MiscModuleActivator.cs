@@ -1,4 +1,4 @@
-﻿#if !PRE_V1_37_1
+#if !PRE_V1_37_1
 using Heck.Module;
 using SiraUtil.Affinity;
 
@@ -20,8 +20,8 @@ internal class MiscModuleActivator : IAffinity
         nameof(MultiplayerLevelScenesTransitionSetupData.Init))]
 #else
     [AffinityPatch(
-        typeof(MultiplayerLevelScenesTransitionSetupDataSO),
-        nameof(MultiplayerLevelScenesTransitionSetupDataSO.Init))]
+        typeof(MultiplayerLevelScenesTransitionSetupData),
+        nameof(MultiplayerLevelScenesTransitionSetupData.Init))]
 #endif
     private void MultiplayerPrefix(in BeatmapKey beatmapKey, BeatmapLevel beatmapLevel)
     {
@@ -36,8 +36,8 @@ internal class MiscModuleActivator : IAffinity
         nameof(TutorialScenesTransitionSetupData.Init))]
 #else
     [AffinityPatch(
-        typeof(TutorialScenesTransitionSetupDataSO),
-        nameof(TutorialScenesTransitionSetupDataSO.Init))]
+        typeof(TutorialScenesTransitionSetupData),
+        nameof(TutorialScenesTransitionSetupData.Init))]
 #endif
     private void TutorialPrefix()
     {

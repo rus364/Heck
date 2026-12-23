@@ -1,4 +1,4 @@
-﻿#if !PRE_V1_37_1
+#if !PRE_V1_37_1
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -44,9 +44,9 @@ internal class MissionModuleActivator : IInitializable
             .GetMethods()
             .Where(n => n.Name == nameof(MissionLevelScenesTransitionSetupData.Init));
 #else
-        return typeof(MissionLevelScenesTransitionSetupDataSO)
+        return typeof(MissionLevelScenesTransitionSetupData)
             .GetMethods()
-            .Where(n => n.Name == nameof(MissionLevelScenesTransitionSetupDataSO.Init));
+            .Where(n => n.Name == nameof(MissionLevelScenesTransitionSetupData.Init));
 #endif
     }
 }

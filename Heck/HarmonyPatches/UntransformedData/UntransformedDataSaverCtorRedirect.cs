@@ -1,4 +1,4 @@
-﻿#if !PRE_V1_37_1
+#if !PRE_V1_37_1
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -46,9 +46,9 @@ public class UntransformedDataSaveCtorRedirect
         MethodInfo[] multiplayer = typeof(MultiplayerLevelScenesTransitionSetupData).GetMethods();
         MethodInfo[] mission = typeof(MissionLevelScenesTransitionSetupData).GetMethods();
 #else
-        MethodInfo[] standard = typeof(StandardLevelScenesTransitionSetupDataSO).GetMethods();
-        MethodInfo[] multiplayer = typeof(MultiplayerLevelScenesTransitionSetupDataSO).GetMethods();
-        MethodInfo[] mission = typeof(MissionLevelScenesTransitionSetupDataSO).GetMethods();
+        MethodInfo[] standard = typeof(StandardLevelScenesTransitionSetupData).GetMethods();
+        MethodInfo[] multiplayer = typeof(MultiplayerLevelScenesTransitionSetupData).GetMethods();
+        MethodInfo[] mission = typeof(MissionLevelScenesTransitionSetupData).GetMethods();
 #endif
         return standard.Concat(multiplayer).Concat(mission).Where(n => n.Name == "Init");
     }
