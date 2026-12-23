@@ -1,3 +1,6 @@
+> [!NOTE]
+> **Beat Saber PC 1.47.0 compatibility** is available on the [compat/bs-1.47.0 branch](https://github.com/rus364/Heck/tree/compat/bs-1.47.0) of this fork. This branch includes Heck, Chroma and Noodle Extensions. Multiplayer keeps the shared stage, so effects that require missing solo scenery cannot appear.
+
 # Heck
 
 heck.
