@@ -162,6 +162,12 @@ internal class EnvironmentEnhancementManager : IAffinity
 
         string[] gameObjectInfoIds = allGameObjectInfos.Select(n => n.FullID).ToArray();
 
+        // Multiplayer uses a shared scene even when the chart targets a specific solo stage.
+        // Keep geometry and successful lookups. Cache misses only while the object list is stable.
+        bool sharedScene = SceneManager.GetSceneByName("MultiplayerEnvironment").isLoaded;
+        HashSet<(LookupMethod, string)> missing = new();
+        int unavailable = 0;
+
         foreach (CustomData gameObjectData in environmentData)
         {
             try
@@ -177,6 +183,11 @@ internal class EnvironmentEnhancementManager : IAffinity
                 {
                     GameObjectInfo newObjectInfo = new(_geometryFactory.Create(geometryData, v2));
                     allGameObjectInfos.Add(newObjectInfo);
+                    if (sharedScene)
+                    {
+                        missing.Clear();
+                        gameObjectInfoIds = allGameObjectInfos.Select(n => n.FullID).ToArray();
+                    }
                     foundObjects = [newObjectInfo];
                     if (_config.PrintEnvironmentEnhancementDebug)
                     {
@@ -197,7 +208,19 @@ internal class EnvironmentEnhancementManager : IAffinity
                     string id = gameObjectData.GetRequired<string>(v2 ? V2_GAMEOBJECT_ID : GAMEOBJECT_ID);
                     LookupMethod lookupMethod =
                         gameObjectData.GetStringToEnumRequired<LookupMethod>(v2 ? V2_LOOKUP_METHOD : LOOKUP_METHOD);
+                    if (sharedScene && missing.Contains((lookupMethod, id)))
+                    {
+                        unavailable++;
+                        continue;
+                    }
+
                     foundObjects = LookupID.Get(allGameObjectInfos, gameObjectInfoIds, id, lookupMethod);
+                    if (sharedScene && foundObjects.Count == 0)
+                    {
+                        missing.Add((lookupMethod, id));
+                        unavailable++;
+                        continue;
+                    }
 
                     if (foundObjects.Count > 0)
                     {
@@ -292,6 +315,7 @@ internal class EnvironmentEnhancementManager : IAffinity
                         }
                     }
 
+                    missing.Clear();
                     // Update array with new duplicated objects
                     gameObjectInfoIds = allGameObjectInfos.Select(n => n.FullID).ToArray();
                 }
@@ -388,6 +412,11 @@ internal class EnvironmentEnhancementManager : IAffinity
             {
                 _log.Debug("=====================================");
             }
+        }
+
+        if (unavailable > 0)
+        {
+            _log.Info($"Multiplayer stage lacks targets for {unavailable} environment edits. Other effects remain active.");
         }
     }
 

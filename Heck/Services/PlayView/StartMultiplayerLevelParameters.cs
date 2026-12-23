@@ -78,7 +78,7 @@ public class StartMultiplayerLevelParameters : StartStandardLevelParameters
 #endif
             null,
 #if LATEST
-            null)
+            beatmapLevelData)
 #else
     #if !V1_29_1
             null,
