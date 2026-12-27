@@ -160,6 +160,13 @@ internal class CustomDataDeserializer : IEarlyDeserializer, ICustomEventsDeseria
         Dictionary<BeatmapEventData, IEventCustomData> dictionary = new();
         foreach (BasicBeatmapEventData beatmapEventData in beatmapEventDatas)
         {
+            // A built-in environment override can supply vanilla fallback events.
+            // They have no custom payload and must remain in the native lightshow.
+            if (beatmapEventData is not ICustomData)
+            {
+                continue;
+            }
+
             bool v2 = beatmapEventData is IVersionable versionable && versionable.version.IsVersion2();
 
             try
